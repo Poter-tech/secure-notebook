@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Secure Notebook</h1>
+        
+        <div class="password-prompt" id="passwordModal">
+            <div class="modal-content">
+                <h2>Set Master Password</h2>
+                <input type="password" id="masterPassword" placeholder="Enter master password">
+                <button onclick="initVault()">Initialize Vault</button>
+            </div>
+        </div>
+
+        <div class="main-interface" id="mainInterface" style="display:none;">
+            <div class="toolbar">
+                <button onclick="showAddForm()">➕ Add Entry</button>
+                <button onclick="exportVault()">📤 Export</button>
+                <input type="file" id="importFile" hidden accept=".json" onchange="importVault(event)">
+                <button onclick="document.getElementById('importFile').click()">📥 Import</button>
+                <button onclick="lockVault()">🔒 Lock</button>
+            </div>
+
+            <div id="entryForm" style="display:none;">
+                <input type="text" id="entryTitle" placeholder="Entry title">
+                <input type="tel" id="entryPhone" placeholder="Phone number">
+                <input type="text" id="entryUsername" placeholder="Username">
+                <input type="password" id="entryPassword" placeholder="Password">
+                <textarea id="entryNotes" placeholder="Notes"></textarea>
+                <button onclick="saveEntry()">Save Entry</button>
+            </div>
+
+            <div id="entriesList"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
